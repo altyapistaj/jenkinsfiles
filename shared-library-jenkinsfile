@@ -1,26 +1,5 @@
 @Library('sharedLibrary@master') _
+
 parametersDeployToZot()
 pipelineMVNDeployToZot()
-'''
-pipeline {
-    agent any
 
-    tools{
-        maven 'maven-3.9.12'
-    }
-
-    stages {
-        stage('Parameters'){
-            steps {
-                parametersGitCheckout()
-                echo 'Parametreler set edildi'
-            }
-        }
-        stage('pipeline'){
-            steps {
-                pipelineMVNDeployToZot()
-            }
-        }
-    }
-}
-'''
